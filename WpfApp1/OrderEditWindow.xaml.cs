@@ -23,7 +23,7 @@ namespace WpfApp1
 
             if (_editingOrder == null)
             {
-                TxtHeader.Text = "Добавление заказа";
+                TxtHeader.Text = "Добавление зfаказа";
                 DpOrderDate.SelectedDate = DateTime.Today;
                 DpDeliveryDate.SelectedDate = DateTime.Today.AddDays(3);
             }
