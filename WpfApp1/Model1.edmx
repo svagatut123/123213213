@@ -1,0 +1,920 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище mararararatModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Categories$">
+          <Key>
+            <PropertyRef Name="category_id" />
+          </Key>
+          <Property Name="category_id" Type="float" Nullable="false" />
+          <Property Name="category_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Manufacturers$">
+          <Key>
+            <PropertyRef Name="manufacturer_id" />
+          </Key>
+          <Property Name="manufacturer_id" Type="float" Nullable="false" />
+          <Property Name="manufacturer_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Order_Items$">
+          <Key>
+            <PropertyRef Name="order_item_id" />
+          </Key>
+          <Property Name="order_item_id" Type="float" Nullable="false" />
+          <Property Name="order_id" Type="float" />
+          <Property Name="article" Type="nvarchar" MaxLength="255" />
+          <Property Name="quantity" Type="float" />
+        </EntityType>
+        <EntityType Name="Order_Statuses$">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="float" Nullable="false" />
+          <Property Name="status_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Orders$">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="float" Nullable="false" />
+          <Property Name="order_date" Type="nvarchar" MaxLength="255" />
+          <Property Name="delivery_date" Type="nvarchar" MaxLength="255" />
+          <Property Name="pickup_point_id" Type="float" />
+          <Property Name="user_id" Type="float" />
+          <Property Name="pickup_code" Type="float" />
+          <Property Name="status_id" Type="float" />
+        </EntityType>
+        <EntityType Name="Pickup_Points$">
+          <Key>
+            <PropertyRef Name="pickup_point_id" />
+          </Key>
+          <Property Name="pickup_point_id" Type="float" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Product_Stock$">
+          <Key>
+            <PropertyRef Name="stock_id" />
+          </Key>
+          <Property Name="stock_id" Type="float" Nullable="false" />
+          <Property Name="article" Type="nvarchar" MaxLength="255" />
+          <Property Name="size" Type="float" />
+          <Property Name="stock_quantity" Type="float" />
+        </EntityType>
+        <EntityType Name="Product_Types$">
+          <Key>
+            <PropertyRef Name="product_type_id" />
+          </Key>
+          <Property Name="product_type_id" Type="float" Nullable="false" />
+          <Property Name="product_type_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Products$">
+          <Key>
+            <PropertyRef Name="article" />
+          </Key>
+          <Property Name="article" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="product_type_id" Type="float" />
+          <Property Name="unit_id" Type="float" />
+          <Property Name="price" Type="float" />
+          <Property Name="supplier_id" Type="float" />
+          <Property Name="manufacturer_id" Type="float" />
+          <Property Name="category_id" Type="float" />
+          <Property Name="discount_percent" Type="float" />
+          <Property Name="size_range_id" Type="float" />
+          <Property Name="description" Type="nvarchar" MaxLength="255" />
+          <Property Name="photo" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Roles$">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="float" Nullable="false" />
+          <Property Name="role_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Size_Ranges$">
+          <Key>
+            <PropertyRef Name="size_range_id" />
+          </Key>
+          <Property Name="size_range_id" Type="float" Nullable="false" />
+          <Property Name="size_range_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Suppliers$">
+          <Key>
+            <PropertyRef Name="supplier_id" />
+          </Key>
+          <Property Name="supplier_id" Type="float" Nullable="false" />
+          <Property Name="supplier_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Units$">
+          <Key>
+            <PropertyRef Name="unit_id" />
+          </Key>
+          <Property Name="unit_id" Type="float" Nullable="false" />
+          <Property Name="unit_name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Users$">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="float" Nullable="false" />
+          <Property Name="role_id" Type="float" />
+          <Property Name="full_name" Type="nvarchar" MaxLength="255" />
+          <Property Name="login" Type="nvarchar" MaxLength="255" />
+          <Property Name="password" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <Association Name="FK_Order_Items_Orders">
+          <End Role="Orders$" Type="Self.Orders$" Multiplicity="0..1" />
+          <End Role="Order_Items$" Type="Self.Order_Items$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Orders$">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="Order_Items$">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_Items_Products">
+          <End Role="Products$" Type="Self.Products$" Multiplicity="0..1" />
+          <End Role="Order_Items$" Type="Self.Order_Items$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products$">
+              <PropertyRef Name="article" />
+            </Principal>
+            <Dependent Role="Order_Items$">
+              <PropertyRef Name="article" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Order_Statuses">
+          <End Role="Order_Statuses$" Type="Self.Order_Statuses$" Multiplicity="0..1" />
+          <End Role="Orders$" Type="Self.Orders$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order_Statuses$">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="Orders$">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Pickup_Points">
+          <End Role="Pickup_Points$" Type="Self.Pickup_Points$" Multiplicity="0..1" />
+          <End Role="Orders$" Type="Self.Orders$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pickup_Points$">
+              <PropertyRef Name="pickup_point_id" />
+            </Principal>
+            <Dependent Role="Orders$">
+              <PropertyRef Name="pickup_point_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Users">
+          <End Role="Users$" Type="Self.Users$" Multiplicity="0..1" />
+          <End Role="Orders$" Type="Self.Orders$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users$">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="Orders$">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Stock_Products">
+          <End Role="Products$" Type="Self.Products$" Multiplicity="0..1" />
+          <End Role="Product_Stock$" Type="Self.Product_Stock$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products$">
+              <PropertyRef Name="article" />
+            </Principal>
+            <Dependent Role="Product_Stock$">
+              <PropertyRef Name="article" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Categories">
+          <End Role="Categories$" Type="Self.Categories$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categories$">
+              <PropertyRef Name="category_id" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Manufacturers">
+          <End Role="Manufacturers$" Type="Self.Manufacturers$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Manufacturers$">
+              <PropertyRef Name="manufacturer_id" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="manufacturer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Product_Types">
+          <End Role="Product_Types$" Type="Self.Product_Types$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product_Types$">
+              <PropertyRef Name="product_type_id" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="product_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Size_Ranges">
+          <End Role="Size_Ranges$" Type="Self.Size_Ranges$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Size_Ranges$">
+              <PropertyRef Name="size_range_id" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="size_range_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Suppliers">
+          <End Role="Suppliers$" Type="Self.Suppliers$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers$">
+              <PropertyRef Name="supplier_id" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Units">
+          <End Role="Units$" Type="Self.Units$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Units$">
+              <PropertyRef Name="unit_id" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="unit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="Roles$" Type="Self.Roles$" Multiplicity="0..1" />
+          <End Role="Users$" Type="Self.Users$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles$">
+              <PropertyRef Name="role_id" />
+            </Principal>
+            <Dependent Role="Users$">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище mararararatModelContainer">
+          <EntitySet Name="Categories$" EntityType="Self.Categories$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Manufacturers$" EntityType="Self.Manufacturers$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order_Items$" EntityType="Self.Order_Items$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order_Statuses$" EntityType="Self.Order_Statuses$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Orders$" EntityType="Self.Orders$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pickup_Points$" EntityType="Self.Pickup_Points$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product_Stock$" EntityType="Self.Product_Stock$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product_Types$" EntityType="Self.Product_Types$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Products$" EntityType="Self.Products$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles$" EntityType="Self.Roles$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Size_Ranges$" EntityType="Self.Size_Ranges$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Suppliers$" EntityType="Self.Suppliers$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Units$" EntityType="Self.Units$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users$" EntityType="Self.Users$" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Order_Items_Orders" Association="Self.FK_Order_Items_Orders">
+            <End Role="Orders$" EntitySet="Orders$" />
+            <End Role="Order_Items$" EntitySet="Order_Items$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_Items_Products" Association="Self.FK_Order_Items_Products">
+            <End Role="Products$" EntitySet="Products$" />
+            <End Role="Order_Items$" EntitySet="Order_Items$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Order_Statuses" Association="Self.FK_Orders_Order_Statuses">
+            <End Role="Order_Statuses$" EntitySet="Order_Statuses$" />
+            <End Role="Orders$" EntitySet="Orders$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Pickup_Points" Association="Self.FK_Orders_Pickup_Points">
+            <End Role="Pickup_Points$" EntitySet="Pickup_Points$" />
+            <End Role="Orders$" EntitySet="Orders$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Users" Association="Self.FK_Orders_Users">
+            <End Role="Users$" EntitySet="Users$" />
+            <End Role="Orders$" EntitySet="Orders$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Stock_Products" Association="Self.FK_Product_Stock_Products">
+            <End Role="Products$" EntitySet="Products$" />
+            <End Role="Product_Stock$" EntitySet="Product_Stock$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Categories" Association="Self.FK_Products_Categories">
+            <End Role="Categories$" EntitySet="Categories$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Manufacturers" Association="Self.FK_Products_Manufacturers">
+            <End Role="Manufacturers$" EntitySet="Manufacturers$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Product_Types" Association="Self.FK_Products_Product_Types">
+            <End Role="Product_Types$" EntitySet="Product_Types$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Size_Ranges" Association="Self.FK_Products_Size_Ranges">
+            <End Role="Size_Ranges$" EntitySet="Size_Ranges$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Suppliers" Association="Self.FK_Products_Suppliers">
+            <End Role="Suppliers$" EntitySet="Suppliers$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Units" Association="Self.FK_Products_Units">
+            <End Role="Units$" EntitySet="Units$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="Roles$" EntitySet="Roles$" />
+            <End Role="Users$" EntitySet="Users$" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="mararararatModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Categories_">
+          <Key>
+            <PropertyRef Name="category_id" />
+          </Key>
+          <Property Name="category_id" Type="Double" Nullable="false" />
+          <Property Name="category_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products_Categories" FromRole="Categories_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Manufacturers_">
+          <Key>
+            <PropertyRef Name="manufacturer_id" />
+          </Key>
+          <Property Name="manufacturer_id" Type="Double" Nullable="false" />
+          <Property Name="manufacturer_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products_Manufacturers" FromRole="Manufacturers_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Order_Items_">
+          <Key>
+            <PropertyRef Name="order_item_id" />
+          </Key>
+          <Property Name="order_item_id" Type="Double" Nullable="false" />
+          <Property Name="order_id" Type="Double" />
+          <Property Name="article" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="quantity" Type="Double" />
+          <NavigationProperty Name="Orders_" Relationship="Self.FK_Order_Items_Orders" FromRole="Order_Items_" ToRole="Orders_" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Order_Items_Products" FromRole="Order_Items_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Order_Statuses_">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="Double" Nullable="false" />
+          <Property Name="status_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Orders_" Relationship="Self.FK_Orders_Order_Statuses" FromRole="Order_Statuses_" ToRole="Orders_" />
+        </EntityType>
+        <EntityType Name="Orders_">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="Double" Nullable="false" />
+          <Property Name="order_date" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="delivery_date" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="pickup_point_id" Type="Double" />
+          <Property Name="user_id" Type="Double" />
+          <Property Name="pickup_code" Type="Double" />
+          <Property Name="status_id" Type="Double" />
+          <NavigationProperty Name="Order_Items_" Relationship="Self.FK_Order_Items_Orders" FromRole="Orders_" ToRole="Order_Items_" />
+          <NavigationProperty Name="Order_Statuses_" Relationship="Self.FK_Orders_Order_Statuses" FromRole="Orders_" ToRole="Order_Statuses_" />
+          <NavigationProperty Name="Pickup_Points_" Relationship="Self.FK_Orders_Pickup_Points" FromRole="Orders_" ToRole="Pickup_Points_" />
+          <NavigationProperty Name="Users_" Relationship="Self.FK_Orders_Users" FromRole="Orders_" ToRole="Users_" />
+        </EntityType>
+        <EntityType Name="Pickup_Points_">
+          <Key>
+            <PropertyRef Name="pickup_point_id" />
+          </Key>
+          <Property Name="pickup_point_id" Type="Double" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Orders_" Relationship="Self.FK_Orders_Pickup_Points" FromRole="Pickup_Points_" ToRole="Orders_" />
+        </EntityType>
+        <EntityType Name="Product_Stock_">
+          <Key>
+            <PropertyRef Name="stock_id" />
+          </Key>
+          <Property Name="stock_id" Type="Double" Nullable="false" />
+          <Property Name="article" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="size" Type="Double" />
+          <Property Name="stock_quantity" Type="Double" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Product_Stock_Products" FromRole="Product_Stock_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Product_Types_">
+          <Key>
+            <PropertyRef Name="product_type_id" />
+          </Key>
+          <Property Name="product_type_id" Type="Double" Nullable="false" />
+          <Property Name="product_type_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products_Product_Types" FromRole="Product_Types_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Products_">
+          <Key>
+            <PropertyRef Name="article" />
+          </Key>
+          <Property Name="article" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="product_type_id" Type="Double" />
+          <Property Name="unit_id" Type="Double" />
+          <Property Name="price" Type="Double" />
+          <Property Name="supplier_id" Type="Double" />
+          <Property Name="manufacturer_id" Type="Double" />
+          <Property Name="category_id" Type="Double" />
+          <Property Name="discount_percent" Type="Double" />
+          <Property Name="size_range_id" Type="Double" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="photo" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Categories_" Relationship="Self.FK_Products_Categories" FromRole="Products_" ToRole="Categories_" />
+          <NavigationProperty Name="Manufacturers_" Relationship="Self.FK_Products_Manufacturers" FromRole="Products_" ToRole="Manufacturers_" />
+          <NavigationProperty Name="Order_Items_" Relationship="Self.FK_Order_Items_Products" FromRole="Products_" ToRole="Order_Items_" />
+          <NavigationProperty Name="Product_Stock_" Relationship="Self.FK_Product_Stock_Products" FromRole="Products_" ToRole="Product_Stock_" />
+          <NavigationProperty Name="Product_Types_" Relationship="Self.FK_Products_Product_Types" FromRole="Products_" ToRole="Product_Types_" />
+          <NavigationProperty Name="Size_Ranges_" Relationship="Self.FK_Products_Size_Ranges" FromRole="Products_" ToRole="Size_Ranges_" />
+          <NavigationProperty Name="Suppliers_" Relationship="Self.FK_Products_Suppliers" FromRole="Products_" ToRole="Suppliers_" />
+          <NavigationProperty Name="Units_" Relationship="Self.FK_Products_Units" FromRole="Products_" ToRole="Units_" />
+        </EntityType>
+        <EntityType Name="Roles_">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="Double" Nullable="false" />
+          <Property Name="role_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Users_" Relationship="Self.FK_Users_Roles" FromRole="Roles_" ToRole="Users_" />
+        </EntityType>
+        <EntityType Name="Size_Ranges_">
+          <Key>
+            <PropertyRef Name="size_range_id" />
+          </Key>
+          <Property Name="size_range_id" Type="Double" Nullable="false" />
+          <Property Name="size_range_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products_Size_Ranges" FromRole="Size_Ranges_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Suppliers_">
+          <Key>
+            <PropertyRef Name="supplier_id" />
+          </Key>
+          <Property Name="supplier_id" Type="Double" Nullable="false" />
+          <Property Name="supplier_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products_Suppliers" FromRole="Suppliers_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Units_">
+          <Key>
+            <PropertyRef Name="unit_id" />
+          </Key>
+          <Property Name="unit_id" Type="Double" Nullable="false" />
+          <Property Name="unit_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products_Units" FromRole="Units_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Users_">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="Double" Nullable="false" />
+          <Property Name="role_id" Type="Double" />
+          <Property Name="full_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="login" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Orders_" Relationship="Self.FK_Orders_Users" FromRole="Users_" ToRole="Orders_" />
+          <NavigationProperty Name="Roles_" Relationship="Self.FK_Users_Roles" FromRole="Users_" ToRole="Roles_" />
+        </EntityType>
+        <Association Name="FK_Products_Categories">
+          <End Role="Categories_" Type="Self.Categories_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categories_">
+              <PropertyRef Name="category_id" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Manufacturers">
+          <End Role="Manufacturers_" Type="Self.Manufacturers_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Manufacturers_">
+              <PropertyRef Name="manufacturer_id" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="manufacturer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_Items_Orders">
+          <End Role="Orders_" Type="Self.Orders_" Multiplicity="0..1" />
+          <End Role="Order_Items_" Type="Self.Order_Items_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Orders_">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="Order_Items_">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_Items_Products">
+          <End Role="Products_" Type="Self.Products_" Multiplicity="0..1" />
+          <End Role="Order_Items_" Type="Self.Order_Items_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products_">
+              <PropertyRef Name="article" />
+            </Principal>
+            <Dependent Role="Order_Items_">
+              <PropertyRef Name="article" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Order_Statuses">
+          <End Role="Order_Statuses_" Type="Self.Order_Statuses_" Multiplicity="0..1" />
+          <End Role="Orders_" Type="Self.Orders_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order_Statuses_">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="Orders_">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Pickup_Points">
+          <End Role="Pickup_Points_" Type="Self.Pickup_Points_" Multiplicity="0..1" />
+          <End Role="Orders_" Type="Self.Orders_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pickup_Points_">
+              <PropertyRef Name="pickup_point_id" />
+            </Principal>
+            <Dependent Role="Orders_">
+              <PropertyRef Name="pickup_point_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Orders_Users">
+          <End Role="Users_" Type="Self.Users_" Multiplicity="0..1" />
+          <End Role="Orders_" Type="Self.Orders_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users_">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="Orders_">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Stock_Products">
+          <End Role="Products_" Type="Self.Products_" Multiplicity="0..1" />
+          <End Role="Product_Stock_" Type="Self.Product_Stock_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products_">
+              <PropertyRef Name="article" />
+            </Principal>
+            <Dependent Role="Product_Stock_">
+              <PropertyRef Name="article" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Product_Types">
+          <End Role="Product_Types_" Type="Self.Product_Types_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product_Types_">
+              <PropertyRef Name="product_type_id" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="product_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Size_Ranges">
+          <End Role="Size_Ranges_" Type="Self.Size_Ranges_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Size_Ranges_">
+              <PropertyRef Name="size_range_id" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="size_range_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Suppliers">
+          <End Role="Suppliers_" Type="Self.Suppliers_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers_">
+              <PropertyRef Name="supplier_id" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_Units">
+          <End Role="Units_" Type="Self.Units_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Units_">
+              <PropertyRef Name="unit_id" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="unit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="Roles_" Type="Self.Roles_" Multiplicity="0..1" />
+          <End Role="Users_" Type="Self.Users_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles_">
+              <PropertyRef Name="role_id" />
+            </Principal>
+            <Dependent Role="Users_">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="mararararatEntities2" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Categories_" EntityType="Self.Categories_" />
+          <EntitySet Name="Manufacturers_" EntityType="Self.Manufacturers_" />
+          <EntitySet Name="Order_Items_" EntityType="Self.Order_Items_" />
+          <EntitySet Name="Order_Statuses_" EntityType="Self.Order_Statuses_" />
+          <EntitySet Name="Orders_" EntityType="Self.Orders_" />
+          <EntitySet Name="Pickup_Points_" EntityType="Self.Pickup_Points_" />
+          <EntitySet Name="Product_Stock_" EntityType="Self.Product_Stock_" />
+          <EntitySet Name="Product_Types_" EntityType="Self.Product_Types_" />
+          <EntitySet Name="Products_" EntityType="Self.Products_" />
+          <EntitySet Name="Roles_" EntityType="Self.Roles_" />
+          <EntitySet Name="Size_Ranges_" EntityType="Self.Size_Ranges_" />
+          <EntitySet Name="Suppliers_" EntityType="Self.Suppliers_" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Units_" EntityType="Self.Units_" />
+          <EntitySet Name="Users_" EntityType="Self.Users_" />
+          <AssociationSet Name="FK_Products_Categories" Association="Self.FK_Products_Categories">
+            <End Role="Categories_" EntitySet="Categories_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Manufacturers" Association="Self.FK_Products_Manufacturers">
+            <End Role="Manufacturers_" EntitySet="Manufacturers_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_Items_Orders" Association="Self.FK_Order_Items_Orders">
+            <End Role="Orders_" EntitySet="Orders_" />
+            <End Role="Order_Items_" EntitySet="Order_Items_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_Items_Products" Association="Self.FK_Order_Items_Products">
+            <End Role="Products_" EntitySet="Products_" />
+            <End Role="Order_Items_" EntitySet="Order_Items_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Order_Statuses" Association="Self.FK_Orders_Order_Statuses">
+            <End Role="Order_Statuses_" EntitySet="Order_Statuses_" />
+            <End Role="Orders_" EntitySet="Orders_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Pickup_Points" Association="Self.FK_Orders_Pickup_Points">
+            <End Role="Pickup_Points_" EntitySet="Pickup_Points_" />
+            <End Role="Orders_" EntitySet="Orders_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Orders_Users" Association="Self.FK_Orders_Users">
+            <End Role="Users_" EntitySet="Users_" />
+            <End Role="Orders_" EntitySet="Orders_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Stock_Products" Association="Self.FK_Product_Stock_Products">
+            <End Role="Products_" EntitySet="Products_" />
+            <End Role="Product_Stock_" EntitySet="Product_Stock_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Product_Types" Association="Self.FK_Products_Product_Types">
+            <End Role="Product_Types_" EntitySet="Product_Types_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Size_Ranges" Association="Self.FK_Products_Size_Ranges">
+            <End Role="Size_Ranges_" EntitySet="Size_Ranges_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Suppliers" Association="Self.FK_Products_Suppliers">
+            <End Role="Suppliers_" EntitySet="Suppliers_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_Units" Association="Self.FK_Products_Units">
+            <End Role="Units_" EntitySet="Units_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="Roles_" EntitySet="Roles_" />
+            <End Role="Users_" EntitySet="Users_" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище mararararatModelContainer" CdmEntityContainer="mararararatEntities2">
+          <EntitySetMapping Name="Categories_">
+            <EntityTypeMapping TypeName="mararararatModel.Categories_">
+              <MappingFragment StoreEntitySet="Categories$">
+                <ScalarProperty Name="category_id" ColumnName="category_id" />
+                <ScalarProperty Name="category_name" ColumnName="category_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Manufacturers_">
+            <EntityTypeMapping TypeName="mararararatModel.Manufacturers_">
+              <MappingFragment StoreEntitySet="Manufacturers$">
+                <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id" />
+                <ScalarProperty Name="manufacturer_name" ColumnName="manufacturer_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order_Items_">
+            <EntityTypeMapping TypeName="mararararatModel.Order_Items_">
+              <MappingFragment StoreEntitySet="Order_Items$">
+                <ScalarProperty Name="order_item_id" ColumnName="order_item_id" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order_Statuses_">
+            <EntityTypeMapping TypeName="mararararatModel.Order_Statuses_">
+              <MappingFragment StoreEntitySet="Order_Statuses$">
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+                <ScalarProperty Name="status_name" ColumnName="status_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Orders_">
+            <EntityTypeMapping TypeName="mararararatModel.Orders_">
+              <MappingFragment StoreEntitySet="Orders$">
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="order_date" ColumnName="order_date" />
+                <ScalarProperty Name="delivery_date" ColumnName="delivery_date" />
+                <ScalarProperty Name="pickup_point_id" ColumnName="pickup_point_id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="pickup_code" ColumnName="pickup_code" />
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pickup_Points_">
+            <EntityTypeMapping TypeName="mararararatModel.Pickup_Points_">
+              <MappingFragment StoreEntitySet="Pickup_Points$">
+                <ScalarProperty Name="pickup_point_id" ColumnName="pickup_point_id" />
+                <ScalarProperty Name="address" ColumnName="address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product_Stock_">
+            <EntityTypeMapping TypeName="mararararatModel.Product_Stock_">
+              <MappingFragment StoreEntitySet="Product_Stock$">
+                <ScalarProperty Name="stock_id" ColumnName="stock_id" />
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="size" ColumnName="size" />
+                <ScalarProperty Name="stock_quantity" ColumnName="stock_quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product_Types_">
+            <EntityTypeMapping TypeName="mararararatModel.Product_Types_">
+              <MappingFragment StoreEntitySet="Product_Types$">
+                <ScalarProperty Name="product_type_id" ColumnName="product_type_id" />
+                <ScalarProperty Name="product_type_name" ColumnName="product_type_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products_">
+            <EntityTypeMapping TypeName="mararararatModel.Products_">
+              <MappingFragment StoreEntitySet="Products$">
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="product_type_id" ColumnName="product_type_id" />
+                <ScalarProperty Name="unit_id" ColumnName="unit_id" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+                <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id" />
+                <ScalarProperty Name="category_id" ColumnName="category_id" />
+                <ScalarProperty Name="discount_percent" ColumnName="discount_percent" />
+                <ScalarProperty Name="size_range_id" ColumnName="size_range_id" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="photo" ColumnName="photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles_">
+            <EntityTypeMapping TypeName="mararararatModel.Roles_">
+              <MappingFragment StoreEntitySet="Roles$">
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="role_name" ColumnName="role_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Size_Ranges_">
+            <EntityTypeMapping TypeName="mararararatModel.Size_Ranges_">
+              <MappingFragment StoreEntitySet="Size_Ranges$">
+                <ScalarProperty Name="size_range_id" ColumnName="size_range_id" />
+                <ScalarProperty Name="size_range_name" ColumnName="size_range_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Suppliers_">
+            <EntityTypeMapping TypeName="mararararatModel.Suppliers_">
+              <MappingFragment StoreEntitySet="Suppliers$">
+                <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+                <ScalarProperty Name="supplier_name" ColumnName="supplier_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="mararararatModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Units_">
+            <EntityTypeMapping TypeName="mararararatModel.Units_">
+              <MappingFragment StoreEntitySet="Units$">
+                <ScalarProperty Name="unit_id" ColumnName="unit_id" />
+                <ScalarProperty Name="unit_name" ColumnName="unit_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users_">
+            <EntityTypeMapping TypeName="mararararatModel.Users_">
+              <MappingFragment StoreEntitySet="Users$">
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

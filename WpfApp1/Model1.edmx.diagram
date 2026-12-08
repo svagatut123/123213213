@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="44853aa2e08b4e23a49afeb4dedf7be0" Name="Diagram1">
+        <EntityTypeShape EntityType="mararararatModel.Categories_" Width="1.5" PointX="0.75" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Manufacturers_" Width="1.5" PointX="0.75" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Order_Items_" Width="1.5" PointX="5.25" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Order_Statuses_" Width="1.5" PointX="0.75" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Orders_" Width="1.5" PointX="3" PointY="21.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Pickup_Points_" Width="1.5" PointX="0.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Product_Stock_" Width="1.5" PointX="5.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Product_Types_" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Products_" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Roles_" Width="1.5" PointX="1.5" PointY="27.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Size_Ranges_" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Suppliers_" Width="1.5" PointX="0.75" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Units_" Width="1.5" PointX="0.75" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="mararararatModel.Users_" Width="1.5" PointX="0.75" PointY="24.125" IsExpanded="true" />
+        <AssociationConnector Association="mararararatModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Order_Items_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Order_Items_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Orders_Order_Statuses" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Orders_Pickup_Points" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Product_Stock_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Products_Product_Types" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Products_Size_Ranges" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Products_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="mararararatModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
